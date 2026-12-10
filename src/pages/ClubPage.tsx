@@ -1864,7 +1864,7 @@ function OwnCompetition({ clubName }: { clubName: string }) {
                         </button>
                     </>}
                     <button className="primary-action score-button" type="button"
-                        disabled={typeIds.length === 0} onClick={proceedFromType}>
+                        disabled={typeIds.length === 0} onClick={() => proceedFromType()}>
                         {t.sc_continue}
                     </button>
                 </section>
