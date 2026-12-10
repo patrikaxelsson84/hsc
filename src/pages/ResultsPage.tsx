@@ -1,5 +1,5 @@
 import { GripVertical, Maximize, Minimize, Printer, Trophy } from "lucide-react";
-import { fetchLiveResults } from "../lib/liveResults";
+import { fetchLiveResults, clearLiveResults } from "../lib/liveResults";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "../lib/supabase";
@@ -286,6 +286,7 @@ export default function ResultsPage({ isAdmin = false }: { isAdmin?: boolean }) 
     const [dragKey, setDragKey] = useState<SectionKey | null>(null);
     const [dropTarget, setDropTarget] = useState<{ col: ColId; before: SectionKey | null } | null>(null);
     const [isFullscreen, setIsFullscreen] = useState(false);
+    const [clearing, setClearing] = useState(false);
     const autoFullscreenDone = useRef(false);
     const [colCount, setColCount] = useState<number>(() => {
         const saved = localStorage.getItem("hsc-results-colcount");
@@ -551,6 +552,20 @@ export default function ResultsPage({ isAdmin = false }: { isAdmin?: boolean }) 
                 <button className="secondary-action score-button" type="button" onClick={() => window.print()}>
                     <Printer size={17} aria-hidden="true" />
                     {t.results_print}
+                </button>
+                <button
+                    className="secondary-action score-button"
+                    type="button"
+                    disabled={clearing}
+                    style={{ color: "var(--color-danger, #c0392b)" }}
+                    onClick={async () => {
+                        if (!window.confirm(lang === "sv" ? "Rensa live-resultaten? Sidan visas tom för besökare." : "Clear live results? The page will be empty for visitors.")) return;
+                        setClearing(true);
+                        await clearLiveResults();
+                        setClearing(false);
+                    }}
+                >
+                    {clearing ? (lang === "sv" ? "Rensar…" : "Clearing…") : (lang === "sv" ? "Rensa live" : "Clear live")}
                 </button>
             </div>
 
