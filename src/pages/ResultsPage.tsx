@@ -562,6 +562,8 @@ export default function ResultsPage({ isAdmin = false }: { isAdmin?: boolean }) 
                         if (!window.confirm(lang === "sv" ? "Rensa live-resultaten? Sidan visas tom för besökare." : "Clear live results? The page will be empty for visitors.")) return;
                         setClearing(true);
                         await clearLiveResults();
+                        const updated = await fetchLiveResults();
+                        setLiveData(updated);
                         setClearing(false);
                     }}
                 >
