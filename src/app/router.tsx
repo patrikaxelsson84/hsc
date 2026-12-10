@@ -19,8 +19,13 @@ import AdminGuestbookPage from "../pages/AdminGuestbookPage";
 import AdminGrandPrixSyncPage from "../pages/AdminGrandPrixSyncPage";
 import ReglerPage from "../pages/ReglerPage";
 import BonusjaktenPage from "../pages/BonusjaktenPage";
+import ResetAdminPasswordPage from "../pages/ResetAdminPasswordPage";
 
 export const router = createBrowserRouter([
+    {
+        path: "/reset-admin-password",
+        element: <ResetAdminPasswordPage />,
+    },
     {
         path: "/",
         element: <HomePage />,
